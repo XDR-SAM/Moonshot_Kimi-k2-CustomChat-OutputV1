@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - WoolTech</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Suisse+Int'l:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Canela:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Neue+Haas+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-white': '#FEFCF8',
+                        'oat': '#E8DCC0',
+                        'mist-grey': '#B8B5AD',
+                        'soft-charcoal': '#4A4A4A',
+                        'warm-beige': '#F5F0E8',
+                        'subtle-sage': '#C8C5B8'
+                    },
+                    fontFamily: {
+                        'canela': ['Canela', 'serif'],
+                        'suisse': ['Suisse Int\'l', 'sans-serif'],
+                        'haas': ['Neue Haas Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #FEFCF8 0%, #F5F0E8 100%);
+            font-family: 'Suisse Int\'l', sans-serif;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #FEFCF8 0%, #E8DCC0 50%, #B8B5AD 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #B8B5AD;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E8DCC0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: #E8DCC0;
+            color: #4A4A4A;
+            border: 2px solid #B8B5AD;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #B8B5AD;
+            color: #FEFCF8;
+            box-shadow: 0 8px 20px rgba(184, 181, 173, 0.3);
+        }
+        
+        .cart-count {
+            background: #E8DCC0;
+            color: #4A4A4A;
+            font-size: 12px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: #B8B5AD;
+            border-radius: 50%;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.25rem;
+            width: 2px;
+            height: calc(100% - 0.5rem);
+            background: #E8DCC0;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .material-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .material-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sustainability-chart {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+        }
+        
+        .parallax-bg {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+    </style>
+</head>
+<body class="text-soft-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-warm-white/90 backdrop-blur-md border-b border-oat/20">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <h1 class="font-canela text-2xl font-medium text-soft-charcoal">WoolTech</h1>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="index.html" class="nav-link font-suisse text-sm font-medium">Home</a>
+                        <a href="products.html" class="nav-link font-suisse text-sm font-medium">Products</a>
+                        <a href="brand.html" class="nav-link font-suisse text-sm font-medium text-mist-grey">Brand</a>
+                        <a href="dashboard.html" class="nav-link font-suisse text-sm font-medium">Dashboard</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="cart-toggle" class="relative p-2 hover:bg-oat/20 rounded-lg transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-4"></path>
+                        </svg>
+                        <span id="cart-count" class="cart-count hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section min-h-screen flex items-center justify-center relative pt-20">
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="font-canela text-6xl md:text-8xl font-light mb-8 text-soft-charcoal scroll-reveal">
+                    Our Story
+                </h1>
+                <p class="font-suisse text-xl md:text-2xl mb-12 text-mist-grey leading-relaxed scroll-reveal">
+                    Where nature's wisdom meets human ingenuity, creating the perfect fusion of comfort, 
+                    sustainability, and urban sophistication.
+                </p>
+                <div class="scroll-reveal">
+                    <img src="resources/brand-hero.png" alt="Brand Hero" class="w-full max-w-2xl mx-auto rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Story -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="font-canela text-4xl md:text-5xl font-light mb-8 text-soft-charcoal">
+                        The Genesis of Innovation
+                    </h2>
+                    <div class="space-y-6 font-suisse text-lg text-mist-grey leading-relaxed">
+                        <p>
+                            In the heart of Copenhagen, where centuries-old craftsmanship meets cutting-edge design philosophy, 
+                            our journey began with a simple yet revolutionary question: What if the world's most natural material 
+                            could be reimagined for the urban explorer?
+                        </p>
+                        <p>
+                            We are not just another footwear company. We are the intersection of nature's wisdom and human ingenuity, 
+                            where the ancient properties of merino wool converge with modern urban technology to create something extraordinary.
+                        </p>
+                        <p>
+                            Our mission is to prove that comfort, style, and sustainability can coexist beautifully—one step at a time.
+                        </p>
+                    </div>
+                </div>
+                <div class="scroll-reveal">
+                    <img src="resources/hero-sneakers.png" alt="Wool Sneakers" class="w-full rounded-2xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Technology -->
+    <section class="py-20 bg-warm-white/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-canela text-4xl md:text-5xl font-light mb-6 text-soft-charcoal">Material Innovation</h2>
+                <p class="font-suisse text-lg text-mist-grey max-w-2xl mx-auto">
+                    Our merino wool fibers are 1/10th the thickness of human hair, creating a fabric that naturally adapts to your lifestyle.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="material-card rounded-2xl p-8 text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-oat/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-mist-grey" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-canela text-xl font-medium mb-4 text-soft-charcoal">Temperature Control</h3>
+                    <p class="font-suisse text-mist-grey mb-4">
+                        Naturally regulates temperature—cooling in summer, warming in winter. Perfect for year-round comfort.
+                    </p>
+                    <div class="text-2xl font-canela font-light text-soft-charcoal">36°C</div>
+                    <p class="font-suisse text-xs text-mist-grey">Optimal comfort temperature</p>
+                </div>
+                
+                <div class="material-card rounded-2xl p-8 text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-oat/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-mist-grey" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-canela text-xl font-medium mb-4 text-soft-charcoal">Moisture Management</h3>
+                    <p class="font-suisse text-mist-grey mb-4">
+                        Absorbs 30% of its weight in moisture without feeling wet, keeping feet dry and comfortable all day.
+                    </p>
+                    <div class="text-2xl font-canela font-light text-soft-charcoal">30%</div>
+                    <p class="font-suisse text-xs text-mist-grey">Moisture absorption capacity</p>
+                </div>
+                
+                <div class="material-card rounded-2xl p-8 text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-oat/20 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-mist-grey" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-canela text-xl font-medium mb-4 text-soft-charcoal">Odor Resistance</h3>
+                    <p class="font-suisse text-mist-grey mb-4">
+                        Natural antimicrobial properties prevent odor buildup, keeping feet fresh even after prolonged wear.
+                    </p>
+                    <div class="text-2xl font-canela font-light text-soft-charcoal">99%</div>
+                    <p class="font-suisse text-xs text-mist-grey">Bacteria reduction rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Integration -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <img src="resources/product-bg.png" alt="Technology Background" class="w-full rounded-2xl shadow-2xl">
+                </div>
+                <div class="scroll-reveal">
+                    <h2 class="font-canela text-4xl md:text-5xl font-light mb-8 text-soft-charcoal">
+                        Urban Technology Integration
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-oat/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="font-suisse text-sm font-medium text-soft-charcoal">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-suisse font-medium mb-2 text-soft-charcoal">3D Stretch Technology</h4>
+                                <p class="font-suisse text-mist-grey">Adapts to individual foot shapes for custom-like fit and enhanced comfort.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-oat/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="font-suisse text-sm font-medium text-soft-charcoal">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-suisse font-medium mb-2 text-soft-charcoal">Digital Knitting</h4>
+                                <p class="font-suisse text-mist-grey">Reduces waste by 30% compared to traditional cut-and-sew methods.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-oat/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="font-suisse text-sm font-medium text-soft-charcoal">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-suisse font-medium mb-2 text-soft-charcoal">Ergonomic Footbed</h4>
+                                <p class="font-suisse text-mist-grey">Cork base with wool felt for natural support and all-day comfort.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 bg-oat/20 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                                <span class="font-suisse text-sm font-medium text-soft-charcoal">4</span>
+                            </div>
+                            <div>
+                                <h4 class="font-suisse font-medium mb-2 text-soft-charcoal">Water-Resistant Coating</h4>
+                                <p class="font-suisse text-mist-grey">Bio-based nano-coating provides weather protection without harmful chemicals.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Commitment -->
+    <section class="py-20 bg-warm-white/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-canela text-4xl md:text-5xl font-light mb-6 text-soft-charcoal">Sustainability at Our Core</h2>
+                <p class="font-suisse text-lg text-mist-grey max-w-2xl mx-auto">
+                    Every decision we make is guided by our commitment to the planet and future generations.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="sustainability-chart p-8 text-center scroll-reveal">
+                    <div class="text-4xl font-canela font-light text-soft-charcoal mb-4">60%</div>
+                    <h3 class="font-suisse font-medium mb-2 text-soft-charcoal">Water Reduction</h3>
+                    <p class="font-suisse text-sm text-mist-grey">Less water used in production compared to traditional methods</p>
+                </div>
+                <div class="sustainability-chart p-8 text-center scroll-reveal">
+                    <div class="text-4xl font-canela font-light text-soft-charcoal mb-4">30%</div>
+                    <h3 class="font-suisse font-medium mb-2 text-soft-charcoal">Waste Reduction</h3>
+                    <p class="font-suisse text-sm text-mist-grey">Digital knitting reduces material waste significantly</p>
+                </div>
+                <div class="sustainability-chart p-8 text-center scroll-reveal">
+                    <div class="text-4xl font-canela font-light text-soft-charcoal mb-4">100%</div>
+                    <h3 class="font-suisse font-medium mb-2 text-soft-charcoal">Renewable Materials</h3>
+                    <p class="font-suisse text-sm text-mist-grey">All materials are natural, renewable, and biodegradable</p>
+                </div>
+            </div>
+            
+            <div class="text-center scroll-reveal">
+                <div class="max-w-4xl mx-auto">
+                    <p class="font-suisse text-lg text-mist-grey mb-8 leading-relaxed">
+                        Our wool is mulesing-free, sourced from ethical farms that prioritize animal welfare. 
+                        Our manufacturing process uses 60% less water than traditional shoe production, and our packaging is 100% recyclable.
+                    </p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <span class="bg-oat/20 text-soft-charcoal px-4 py-2 rounded-full font-suisse text-sm">Mulesing-Free Wool</span>
+                        <span class="bg-oat/20 text-soft-charcoal px-4 py-2 rounded-full font-suisse text-sm">Carbon-Neutral Shipping</span>
+                        <span class="bg-oat/20 text-soft-charcoal px-4 py-2 rounded-full font-suisse text-sm">Recyclable Packaging</span>
+                        <span class="bg-oat/20 text-soft-charcoal px-4 py-2 rounded-full font-suisse text-sm">Ethical Sourcing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="font-canela text-4xl md:text-5xl font-light mb-6 text-soft-charcoal">Our Journey</h2>
+                <p class="font-suisse text-lg text-mist-grey">
+                    From concept to reality, our milestones in revolutionizing sustainable footwear.
+                </p>
+            </div>
+            
+            <div class="space-y-12">
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-warm-white/80 backdrop-blur-md rounded-2xl p-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-canela text-2xl font-light text-mist-grey">2020</span>
+                            <h3 class="font-canela text-xl font-medium text-soft-charcoal">The Beginning</h3>
+                        </div>
+                        <p class="font-suisse text-mist-grey">
+                            Founded in Copenhagen with a vision to revolutionize sustainable footwear through natural materials and innovative technology.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-warm-white/80 backdrop-blur-md rounded-2xl p-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-canela text-2xl font-light text-mist-grey">2021</span>
+                            <h3 class="font-canela text-xl font-medium text-soft-charcoal">First Collection</h3>
+                        </div>
+                        <p class="font-suisse text-mist-grey">
+                            Launched our debut collection featuring merino wool sneakers with 3D stretch technology, receiving critical acclaim for innovation.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-warm-white/80 backdrop-blur-md rounded-2xl p-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-canela text-2xl font-light text-mist-grey">2022</span>
+                            <h3 class="font-canela text-xl font-medium text-soft-charcoal">Sustainability Certification</h3>
+                        </div>
+                        <p class="font-suisse text-mist-grey">
+                            Achieved B-Corp certification and carbon-neutral operations, setting new standards for sustainable footwear manufacturing.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-warm-white/80 backdrop-blur-md rounded-2xl p-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-canela text-2xl font-light text-mist-grey">2023</span>
+                            <h3 class="font-canela text-xl font-medium text-soft-charcoal">Global Expansion</h3>
+                        </div>
+                        <p class="font-suisse text-mist-grey">
+                            Expanded to 15 countries with flagship stores in major cities, bringing natural comfort to urban explorers worldwide.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item scroll-reveal">
+                    <div class="bg-warm-white/80 backdrop-blur-md rounded-2xl p-8">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="font-canela text-2xl font-light text-mist-grey">2024</span>
+                            <h3 class="font-canela text-xl font-medium text-soft-charcoal">Innovation Award</h3>
+                        </div>
+                        <p class="font-suisse text-mist-grey">
+                            Recognized with the Sustainable Innovation Award for our breakthrough in natural fiber technology and circular economy practices.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 bg-warm-white/30">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="scroll-reveal">
+                <h2 class="font-canela text-4xl md:text-5xl font-light mb-6 text-soft-charcoal">Join the Movement</h2>
+                <p class="font-suisse text-lg text-mist-grey mb-12 max-w-2xl mx-auto">
+                    When you choose WoolTech, you're not just buying shoes—you're joining a movement that believes in the power of nature, 
+                    the potential of technology, and the importance of conscious consumption.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="products.html" class="btn-primary px-8 py-4 rounded-full font-suisse font-medium text-lg hover:scale-105 transition-transform">
+                        Explore Our Collection
+                    </a>
+                    <a href="dashboard.html" class="border-2 border-mist-grey text-mist-grey px-8 py-4 rounded-full font-suisse font-medium text-lg hover:bg-mist-grey hover:text-warm-white transition-all">
+                        Join Our Community
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-warm-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b border-oat/20">
+            <div class="flex items-center justify-between">
+                <h3 class="font-canela text-xl font-medium text-soft-charcoal">Shopping Cart</h3>
+                <button id="cart-close" class="p-2 hover:bg-oat/20 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <p class="font-suisse text-mist-grey text-center">Your cart is empty</p>
+        </div>
+        <div class="p-6 border-t border-oat/20">
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-suisse font-medium text-soft-charcoal">Total:</span>
+                <span id="cart-total" class="font-canela text-xl font-medium text-soft-charcoal">$0</span>
+            </div>
+            <button class="w-full btn-primary py-4 rounded-full font-suisse font-medium text-lg">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 opacity-0 invisible transition-all duration-300 z-40"></div>
+
+    <script src="main.js"></script>
+    <script>
+        // Initialize scroll reveal for brand page
+        document.addEventListener('DOMContentLoaded', function() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all scroll-reveal elements
+            document.querySelectorAll('.scroll-reveal').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - WoolTech</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Suisse+Int'l:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Canela:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Neue+Haas+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'warm-white': '#FEFCF8',
+                        'oat': '#E8DCC0',
+                        'mist-grey': '#B8B5AD',
+                        'soft-charcoal': '#4A4A4A',
+                        'warm-beige': '#F5F0E8',
+                        'subtle-sage': '#C8C5B8'
+                    },
+                    fontFamily: {
+                        'canela': ['Canela', 'serif'],
+                        'suisse': ['Suisse Int\'l', 'sans-serif'],
+                        'haas': ['Neue Haas Grotesk', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            background: linear-gradient(135deg, #FEFCF8 0%, #F5F0E8 100%);
+            font-family: 'Suisse Int\'l', sans-serif;
+        }
+        
+        .product-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .filter-sidebar {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover {
+            color: #B8B5AD;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #E8DCC0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: #E8DCC0;
+            color: #4A4A4A;
+            border: 2px solid #B8B5AD;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: #B8B5AD;
+            color: #FEFCF8;
+            box-shadow: 0 8px 20px rgba(184, 181, 173, 0.3);
+        }
+        
+        .filter-tag {
+            background: #E8DCC0;
+            color: #4A4A4A;
+            border: 1px solid #B8B5AD;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-tag.active {
+            background: #B8B5AD;
+            color: #FEFCF8;
+        }
+        
+        .search-input {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid #E8DCC0;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            border-color: #B8B5AD;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .cart-count {
+            background: #E8DCC0;
+            color: #4A4A4A;
+            font-size: 12px;
+            min-width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .filter-checkbox {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #B8B5AD;
+            border-radius: 4px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-checkbox:checked {
+            background: #B8B5AD;
+            border-color: #B8B5AD;
+        }
+        
+        .filter-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #FEFCF8;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        
+        .price-range {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: #E8DCC0;
+            outline: none;
+        }
+        
+        .price-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #B8B5AD;
+            cursor: pointer;
+        }
+        
+        .price-range::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #B8B5AD;
+            cursor: pointer;
+            border: none;
+        }
+    </style>
+</head>
+<body class="text-soft-charcoal">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-warm-white/90 backdrop-blur-md border-b border-oat/20">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-8">
+                    <h1 class="font-canela text-2xl font-medium text-soft-charcoal">WoolTech</h1>
+                    <div class="hidden md:flex space-x-6">
+                        <a href="index.html" class="nav-link font-suisse text-sm font-medium">Home</a>
+                        <a href="products.html" class="nav-link font-suisse text-sm font-medium text-mist-grey">Products</a>
+                        <a href="brand.html" class="nav-link font-suisse text-sm font-medium">Brand</a>
+                        <a href="dashboard.html" class="nav-link font-suisse text-sm font-medium">Dashboard</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="cart-toggle" class="relative p-2 hover:bg-oat/20 rounded-lg transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4m0 0L7 13m0 0l-1.5 6M7 13l-1.5 6m0 0h9m-9 0V19a2 2 0 002 2h7a2 2 0 002-2v-4"></path>
+                        </svg>
+                        <span id="cart-count" class="cart-count hidden">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="pt-24 pb-12 bg-warm-white/30">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-8">
+                <h1 class="font-canela text-4xl md:text-6xl font-light mb-4 text-soft-charcoal">Our Collection</h1>
+                <p class="font-suisse text-lg text-mist-grey max-w-2xl mx-auto">
+                    Discover premium wool sneakers crafted with natural materials and urban technology.
+                </p>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="max-w-md mx-auto">
+                <div class="relative">
+                    <input type="text" id="search-input" placeholder="Search products..." 
+                           class="search-input w-full px-6 py-3 rounded-full font-suisse focus:outline-none">
+                    <button class="absolute right-4 top-1/2 transform -translate-y-1/2 text-mist-grey">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Filter Sidebar -->
+                <div class="lg:w-1/4">
+                    <div class="filter-sidebar rounded-2xl p-6 sticky top-32">
+                        <h3 class="font-canela text-xl font-medium mb-6 text-soft-charcoal">Filters</h3>
+                        
+                        <!-- Category Filter -->
+                        <div class="mb-8">
+                            <h4 class="font-suisse font-medium mb-4 text-soft-charcoal">Category</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="all" checked>
+                                    <span class="font-suisse text-sm">All Products</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="sneakers">
+                                    <span class="font-suisse text-sm">Sneakers</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="runners">
+                                    <span class="font-suisse text-sm">Runners</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="category" value="casual">
+                                    <span class="font-suisse text-sm">Casual</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Material Filter -->
+                        <div class="mb-8">
+                            <h4 class="font-suisse font-medium mb-4 text-soft-charcoal">Material</h4>
+                            <div class="space-y-3">
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="material" value="merino">
+                                    <span class="font-suisse text-sm">Merino Wool</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="material" value="cashmere">
+                                    <span class="font-suisse text-sm">Cashmere Blend</span>
+                                </label>
+                                <label class="flex items-center gap-3 cursor-pointer">
+                                    <input type="checkbox" class="filter-checkbox" data-filter="material" value="alpaca">
+                                    <span class="font-suisse text-sm">Alpaca Wool</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Size Filter -->
+                        <div class="mb-8">
+                            <h4 class="font-suisse font-medium mb-4 text-soft-charcoal">Size</h4>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button class="filter-tag px-3 py-2 rounded-lg font-suisse text-sm text-center" data-filter="size" value="7">7</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg font-suisse text-sm text-center" data-filter="size" value="8">8</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg font-suisse text-sm text-center" data-filter="size" value="9">9</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg font-suisse text-sm text-center" data-filter="size" value="10">10</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg font-suisse text-sm text-center" data-filter="size" value="11">11</button>
+                                <button class="filter-tag px-3 py-2 rounded-lg font-suisse text-sm text-center" data-filter="size" value="12">12</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Price Range -->
+                        <div class="mb-8">
+                            <h4 class="font-suisse font-medium mb-4 text-soft-charcoal">Price Range</h4>
+                            <div class="px-2">
+                                <input type="range" id="price-range" class="price-range" min="100" max="300" value="300">
+                                <div class="flex justify-between mt-2">
+                                    <span class="font-suisse text-xs text-mist-grey">$100</span>
+                                    <span id="price-value" class="font-suisse text-xs text-soft-charcoal">$300</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Clear Filters -->
+                        <button id="clear-filters" class="w-full btn-primary py-3 rounded-lg font-suisse font-medium">
+                            Clear All Filters
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Products Grid -->
+                <div class="lg:w-3/4">
+                    <!-- Sort Options -->
+                    <div class="flex items-center justify-between mb-8">
+                        <div class="flex items-center gap-4">
+                            <span class="font-suisse text-sm text-mist-grey">Sort by:</span>
+                            <select id="sort-select" class="search-input px-4 py-2 rounded-lg font-suisse text-sm">
+                                <option value="featured">Featured</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="newest">Newest</option>
+                                <option value="name">Name A-Z</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="product-count" class="font-suisse text-sm text-mist-grey">24 products</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Products Grid -->
+                    <div id="products-grid" class="product-grid">
+                        <!-- Products will be dynamically loaded here -->
+                    </div>
+                    
+                    <!-- Load More Button -->
+                    <div class="text-center mt-12">
+                        <button id="load-more" class="btn-primary px-8 py-4 rounded-full font-suisse font-medium text-lg hover:scale-105 transition-transform">
+                            Load More Products
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-warm-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b border-oat/20">
+            <div class="flex items-center justify-between">
+                <h3 class="font-canela text-xl font-medium text-soft-charcoal">Shopping Cart</h3>
+                <button id="cart-close" class="p-2 hover:bg-oat/20 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <p class="font-suisse text-mist-grey text-center">Your cart is empty</p>
+        </div>
+        <div class="p-6 border-t border-oat/20">
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-suisse font-medium text-soft-charcoal">Total:</span>
+                <span id="cart-total" class="font-canela text-xl font-medium text-soft-charcoal">$0</span>
+            </div>
+            <button class="w-full btn-primary py-4 rounded-full font-suisse font-medium text-lg">
+                Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black/50 opacity-0 invisible transition-all duration-300 z-40"></div>
+
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center opacity-0 invisible transition-all duration-300 z-50">
+        <div class="bg-warm-white rounded-2xl max-w-4xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-oat/20">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-canela text-2xl font-medium text-soft-charcoal">Product Details</h3>
+                    <button id="modal-close" class="p-2 hover:bg-oat/20 rounded-lg">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div id="modal-content" class="p-6">
+                <!-- Modal content will be dynamically loaded -->
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="products.js"></script>
+</body>
+</html>
